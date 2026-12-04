@@ -45,8 +45,9 @@ import app.aaps.ui.compose.scenes.ActiveSceneBanner
 /**
  * Tablet variant of the overview screen.
  *
- * Differs from [OverviewScreenSplit] (phone landscape) by a larger [LargeClock] that carries the age
- * of the BG reading, so the BG circle leaves its own age line out. Both put the clock above the chips.
+ * Differs from [OverviewScreenSplit] (phone landscape) by a [LargeClock] above the chips, which carries
+ * the age of the BG reading, so the BG circle leaves its own age line out. At night a tablet is a clock
+ * and BG display. The split layout has no large clock: it is lower than 600 dp.
  */
 @Composable
 fun OverviewScreenTablet(
@@ -65,7 +66,11 @@ fun OverviewScreenTablet(
     runningModeProgress: Float,
     runningModeSceneManaged: Boolean = false,
     tbrState: TbrState,
+    tbrText: String = "",
+    tbrProgress: Float = 0f,
+    tbrRate: Double = 0.0,
     smbEnabled: Boolean,
+    smbBlocked: Boolean = false,
     isSimpleMode: Boolean,
     graphViewModel: GraphViewModel,
     chipsViewModel: ChipsViewModel,
@@ -161,6 +166,7 @@ fun OverviewScreenTablet(
                             runningModeProgress = runningModeProgress,
                             runningModeSceneManaged = runningModeSceneManaged,
                             smbEnabled = smbEnabled,
+                            smbBlocked = smbBlocked,
                             profileName = profileName,
                             isProfileModified = isProfileModified,
                             profileProgress = profileProgress,
@@ -171,6 +177,9 @@ fun OverviewScreenTablet(
                             tempTargetReason = tempTargetReason,
                             tempTargetSceneManaged = tempTargetSceneManaged,
                             tbrState = tbrState,
+                            tbrText = tbrText,
+                            tbrProgress = tbrProgress,
+                            tbrRate = tbrRate,
                             iobUiState = iobUiState,
                             cobUiState = cobUiState,
                             sensitivityUiState = sensitivityUiState,
@@ -189,6 +198,20 @@ fun OverviewScreenTablet(
                     onTogglePin = chipsViewModel::toggleAutoIsfPin
                 )
 
+                // On a client, the client status card comes before the status lights
+                if (config.AAPSCLIENT) {
+                    val nsClientStatus by graphViewModel.nsClientStatusFlow.collectAsStateWithLifecycle()
+                    val flavorTint = when {
+                        config.AAPSCLIENT3 -> AapsTheme.generalColors.flavorClient3Tint
+                        config.AAPSCLIENT2 -> AapsTheme.generalColors.flavorClient2Tint
+                        else               -> AapsTheme.generalColors.flavorClient1Tint
+                    }
+                    AapsClientStatusCard(
+                        statusData = nsClientStatus,
+                        flavorTint = flavorTint
+                    )
+                }
+
                 OverviewStatusSection(
                     sensorStatus = statusState.sensorStatus,
                     insulinStatus = statusState.insulinStatus,
@@ -202,19 +225,6 @@ fun OverviewScreenTablet(
                     expanded = statusExpanded,
                     onExpandedChange = { statusExpanded = it }
                 )
-
-                if (config.AAPSCLIENT) {
-                    val nsClientStatus by graphViewModel.nsClientStatusFlow.collectAsStateWithLifecycle()
-                    val flavorTint = when {
-                        config.AAPSCLIENT3 -> AapsTheme.generalColors.flavorClient3Tint
-                        config.AAPSCLIENT2 -> AapsTheme.generalColors.flavorClient2Tint
-                        else               -> AapsTheme.generalColors.flavorClient1Tint
-                    }
-                    AapsClientStatusCard(
-                        statusData = nsClientStatus,
-                        flavorTint = flavorTint
-                    )
-                }
                 // The QuickLaunch toolbar is centred over both columns, so this one needs space at its end too,
                 // like the graphs column has
                 Spacer(Modifier.height(AapsSpacing.fabClearance + overlaidBarsHeight))

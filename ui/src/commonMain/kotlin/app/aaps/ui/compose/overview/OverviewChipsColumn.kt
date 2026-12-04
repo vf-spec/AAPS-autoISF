@@ -35,6 +35,7 @@ fun OverviewChipsColumn(
     runningModeProgress: Float,
     runningModeSceneManaged: Boolean = false,
     smbEnabled: Boolean = false,
+    smbBlocked: Boolean = false,
     profileName: String,
     isProfileModified: Boolean,
     profileProgress: Float,
@@ -45,6 +46,9 @@ fun OverviewChipsColumn(
     tempTargetReason: TT.Reason?,
     tempTargetSceneManaged: Boolean = false,
     tbrState: TbrState,
+    tbrText: String = "",
+    tbrProgress: Float = 0f,
+    tbrRate: Double = 0.0,
     iobUiState: IobUiState,
     cobUiState: CobUiState,
     sensitivityUiState: SensitivityUiState,
@@ -67,6 +71,7 @@ fun OverviewChipsColumn(
             runningModeProgress = runningModeProgress,
             runningModeSceneManaged = runningModeSceneManaged,
             smbEnabled = smbEnabled,
+            smbBlocked = smbBlocked,
             profileName = profileName,
             isProfileModified = isProfileModified,
             profileProgress = profileProgress,
@@ -77,6 +82,9 @@ fun OverviewChipsColumn(
             tempTargetReason = tempTargetReason,
             tempTargetSceneManaged = tempTargetSceneManaged,
             tbrState = tbrState,
+            tbrText = tbrText,
+            tbrProgress = tbrProgress,
+            tbrRate = tbrRate,
             onNavigate = onNavigate,
             onTbrChipClick = onTbrChipClick,
             commandsAllowed = commandsAllowed
@@ -101,6 +109,7 @@ private fun NarrowChips(
     runningModeProgress: Float,
     runningModeSceneManaged: Boolean,
     smbEnabled: Boolean,
+    smbBlocked: Boolean = false,
     profileName: String,
     isProfileModified: Boolean,
     profileProgress: Float,
@@ -111,6 +120,9 @@ private fun NarrowChips(
     tempTargetReason: TT.Reason?,
     tempTargetSceneManaged: Boolean,
     tbrState: TbrState,
+    tbrText: String = "",
+    tbrProgress: Float = 0f,
+    tbrRate: Double = 0.0,
     onNavigate: (NavigationRequest) -> Unit,
     onTbrChipClick: () -> Unit,
     commandsAllowed: Boolean
@@ -126,6 +138,7 @@ private fun NarrowChips(
                 remaining = runningModeRemaining,
                 sceneManaged = runningModeSceneManaged,
                 smbEnabled = smbEnabled,
+                smbBlocked = smbBlocked,
                 enabled = commandsAllowed && LocalClientRole.current.allows(ElementType.RUNNING_MODE.role),
                 onClick = { onNavigate(NavigationRequest.Element(ElementType.RUNNING_MODE)) }
             )
@@ -160,6 +173,9 @@ private fun NarrowChips(
         }
         TbrChip(
             state = tbrState,
+            text = tbrText,
+            progress = tbrProgress,
+            rate = tbrRate,
             onClick = onTbrChipClick
         )
     }

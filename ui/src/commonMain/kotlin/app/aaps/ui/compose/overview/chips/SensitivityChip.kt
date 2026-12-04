@@ -1,5 +1,7 @@
 package app.aaps.ui.compose.overview.chips
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import app.aaps.ui.UiStrings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -58,7 +61,8 @@ internal fun SensitivityChip(
     val autosensOff = stringResource(CoreUiStrings.autosens_state_off)
     Surface(
         shape = RoundedCornerShape(AapsSpacing.chipCornerRadius),
-        color = ElementType.SENSITIVITY.color().copy(alpha = 0.2f),
+        // A value, not a state: no fill, the icon carries the colour. See chipShade
+        color = Color.Transparent,
         modifier = modifier
             .heightIn(min = AapsSpacing.chipHeight)
             .clickable(onClick = onClick)
@@ -69,7 +73,9 @@ internal fun SensitivityChip(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = AapsSpacing.medium, vertical = AapsSpacing.small)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = AapsSpacing.medium, vertical = AapsSpacing.small)
         ) {
             Icon(
                 imageVector = icon,
@@ -104,6 +110,15 @@ internal fun SensitivityChip(
                     text = state.isfTo,
                     style = MaterialTheme.typography.bodyMedium,
                     color = textColor
+                )
+            }
+            // AutoISF fork: the free room on the right names the algorithm that made this ISF
+            if (state.autoIsf) {
+                Spacer(Modifier.weight(1f))
+                Text(
+                    text = stringResource(UiStrings.overview_autoisf_title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = ElementType.SENSITIVITY.color()
                 )
             }
         }

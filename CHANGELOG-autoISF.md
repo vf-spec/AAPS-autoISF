@@ -1,9 +1,64 @@
-# Changelog: AAPS 4.0.0 + AutoISF 3.2.1
+# Changelog: AAPS 4 + AutoISF 3.2.1
 
 Testversion. Nur mit virtueller Pumpe oder im Open Loop testen.
 ⚠ = diese Änderung kann die Dosierung beeinflussen.
 
 ---
+
+## 2026-12-04 (45) – Basis AAPS 4.0.1, Rückmeldungen von Gerhard ⚠
+
+- ⚠ **Basis jetzt AAPS 4.0.1** (vorher 4.0.0). Darin sind viele Fehlerkorrekturen von AAPS, u. a. für den
+  Loop, Nightscout, Pumpen und Einstellungen. Version: `4.0.1-aisf3.2.1`.
+- **Neue Übersicht von 4.0.1:** Basal und Behandlungen stehen jetzt im BZ-Graph. Den IOB-Graph gibt es
+  nicht mehr fest, man wählt ihn wie COB selbst aus. Wer bisher den IOB-Graph hatte, bekommt ihn
+  automatisch als ersten Graph unter dem BZ. **iobTH** kann man in diesem IOB-Graph einschalten; wer iobTH
+  schon an hatte, bekommt IOB + iobTH. Die Linien der unteren Graphen sind etwas blasser (wie in 4.0.1).
+- **TBR-Chip:** neues Aussehen von 4.0.1 (Schatten für die abgelaufene Zeit), dazu wie bisher die
+  **Basalrate in IE/h**, bei einer TBR mit Prozent.
+- **AutoISF-Chip, SMB-Dreieck, Parabel und Szenen** sitzen im neuen Aufbau wie bisher.
+- **Kalibrierung (CGM-Korrektur):** die Einstellungen heißen wieder wie in AutoISF 3.2.1. Steigung und
+  Offset aus 3.x werden beim Update übernommen.
+- **Update von 3.x:** die AutoISF-Werte der alten Version (Tabelle AIV) werden in die Loop-Ergebnisse
+  übernommen, der AutoISF-Graph zeigt also auch die Zeit vor dem Update.
+- **Wartung:** wie viele Tage „Datenbank bereinigen“ behält, ist wieder einstellbar (7 bis 93 Tage, wie in
+  3.2.1). Der Wert aus 3.x wird übernommen.
+- **CGM-Korrektur:** der Offset geht in **Schritten von 0,5**, mit Schieberegler und +/−, auch negativ.
+- ⚠ **CGM-Korrektur ändern:** wenn man Steigung oder Offset ändert, werden die BZ-Werte der **letzten
+  45 Minuten** (nicht vor dem letzten Sensorwechsel) neu berechnet. So gibt es keinen Sprung, den AutoISF,
+  Parabel und UKF als schnellen Anstieg oder Abfall sehen würden. Nur mit der xDrip-Quelle.
+- **Automation:** iobTH und acce weight haben eigene Symbole.
+- **IOB-Graph:** in der Legende steht iobTH oben, IOB darunter.
+- **Schritte:** Schritte vom Handy werden nur gespeichert, wenn der Aktivitätsmonitor sie nutzt. Der
+  doppelte Schalter „Schritte vom Smartphone“ fällt weg, es gibt nur noch „Schritte von“.
+- Intern: die Grenzen von acce weight und iobTH stehen nur noch an einer Stelle.
+
+## 2026-11-17 (42) – duISF-Linie in Blau
+
+- **AutoISF-Graph:** die **duISF-Linie** ist jetzt **blau** statt cyan. Cyan war im hellen Design auf Weiß zu blass.
+  Blau ist gut zu sehen, auf dunklem und hellem Hintergrund, und keine andere Linie dieses Graphen ist blau.
+
+## 2026-11-17 (40) – BZ-Alter: Sekunden nur unter 2 Minuten
+
+- **Hauptbildschirm:** das Alter des letzten BZ-Werts steht nur noch **unter 2 Minuten in Sekunden**
+  („Vor 119s“), ab 2 Minuten in Minuten („Vor 2m“, „Vor 3m“ …). Vorher zählte es bis 10 Minuten in Sekunden.
+  Ein 1-Minuten-Sensor zeigt so weiter immer Sekunden, bei einem 5-Minuten-Sensor ist weniger Bewegung.
+  Nur Anzeige.
+
+## 2026-11-16 (38) – Normale Version: Oberfläche, SMB-Dreieck, duISF-Farbe, Basalrate
+
+Aus dev übernommen:
+
+- **AutoISF-Chip:** kein Titel mehr in der geschlossenen Zeile, die Werte verteilen sich über die Breite (der letzte
+  wurde vorher abgeschnitten). Unter den offenen Werten steht „AutoISF v3.2.1 · 3 von 4 angeheftet“.
+- **ISF-Zeile:** rechts steht „AutoISF“, wenn AutoISF läuft.
+- **COB-Chip** fällt weg bei 0 g und wenn keine Carbs nötig sind.
+- **Einstellungs-Fenster scrollen** (AAPS #5564): die letzten Zeilen sind auch bei großer Schrift erreichbar.
+- **SMB-Dreieck gelb** am Loop-Chip, wenn SMB eingeschaltet ist, der letzte AutoISF-Lauf aber kein SMB erlaubt hat
+  (ungerades Ziel, max IOB 0, IOB über iobTH …). Nur Anzeige.
+- **duISF-Linie cyan** statt mintgrün (Issue #4).
+- **Basal-Chip zeigt die Basalrate als Zahl:** ohne TBR die Profilrate grau, mit TBR die Rate mit Prozent.
+  Nur Anzeige.
+- **Deutsche Übersetzung** für alle Texte, die AutoISF4 selbst eingebaut hat.
 
 ## 2026-11-12 (34) – Activity Classifier entfernt
 
